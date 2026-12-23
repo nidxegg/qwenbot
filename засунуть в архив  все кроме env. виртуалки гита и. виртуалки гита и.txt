@@ -1,0 +1,70 @@
+засунуть в архив  все кроме env. виртуалки гита и иде
+rm -r /home/xameleon/bot/*
+pscp D:/aquaverus.tar xameleon@192.168.154.238:/home/xameleon/bot   
+chmod 777
+tar -xvf your_archive.tar
+в договорах заменять запятую на точку
+без бома
+
+
+TRUNCATE TABLE contracts;
+
+-- Импорт данных из файла CSV
+COPY contracts(id_contract, street, house, flat, fam, name, patronomic, hvs_tek, poliv_tek, penya_tek, type_accural, actual_date, type_accural_id, type_poliv_id)
+FROM 'C:\doc_bot\conttact_bot.csv'
+DELIMITER ';';
+
+
+TRUNCATE TABLE counter_values;
+
+COPY counter_values(id_counter, id_contract, type_counter, date_value, value, actual_date, place)
+FROM 'C:\doc_bot\counters_value_bot.csv'
+DELIMITER ';';
+
+
+TRUNCATE TABLE counters;
+
+COPY counters(id_counter, id_contract, type_counters, number_counters, date_next_verification, place,  date_accept, actual_date)
+FROM 'C:\doc_bot\counters_bot.csv'
+DELIMITER ';';
+
+
+
+
+засунуть в архив  все кроме env. виртуалки гита и иде
+pscp D:/aquaverus.tar xameleon@192.168.154.238:/home/xameleon/bot
+chmod 777
+tar -xvf your_archive.tar
+в договорах заменять запятую на точку
+без бома
+хамелеон кмобайл
+pscp -r "C:\doc_bot\*" xameleon@192.168.154.238:/home/xameleon/doc_bot
+
+
+--
+
+TRUNCATE TABLE contracts;
+
+-- Импорт данных из файла CSV
+COPY contracts(id_contract, street, house, flat, fam, name, patronomic, hvs_tek, poliv_tek, penya_tek, type_accural, actual_date, type_accural_id, type_poliv_id)
+
+FROM '/home/xameleon/doc_bot/conttact_bot.csv'
+DELIMITER ';';
+
+
+TRUNCATE TABLE counter_values;
+
+COPY counter_values(id_counter, id_contract, type_counter, date_value, value, actual_date, place)
+FROM '/home/xameleon/doc_bot/counters_value_bot.csv'
+DELIMITER ';';
+
+
+TRUNCATE TABLE counters;
+
+COPY counters(id_counter, id_contract, type_counters, number_counters, date_next_verification, place,  date_accept, actual_date)
+FROM '/home/xameleon/doc_bot/counters_bot.csv'
+DELIMITER ';';
+
+
+если надо
+sudo systemctl restart bot.service
